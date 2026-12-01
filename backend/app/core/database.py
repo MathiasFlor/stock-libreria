@@ -3,14 +3,14 @@ from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 from app.core.config import settings
 
-# Argumentos condidionales: MIGRAR A PostgreSQL en un futuro
+# Argumentos condicionales: MIGRAR A PostgreSQL en un futuro
 connect_args = (
     {"check_same_thread": False}
     if settings.DATABASE_URL.startswith("sqlite")
     else {}
 )
 
-# Coneccion a la base de datos
+# Conexion a la base de datos
 engine = create_engine(
     settings.DATABASE_URL,
     connect_args=connect_args,
