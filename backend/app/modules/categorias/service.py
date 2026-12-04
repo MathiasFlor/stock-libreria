@@ -42,9 +42,17 @@ def crear_categoria(db: Session, data: CategoriaCreate) -> Categoria:
             func.lower(Categoria.nombre) == nombre_limpio.lower())
     )
     if existente:
+        if not existente.activa:
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail=(
+                    f"La Categoria '{existente.nombre}' ya existe pero esta inactiva "
+                    f"(ID {existente.id}). Podes reactivarla."
+                ),
+            )
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
-            detail="Ya existe una categoria con ese nombre",
+            detail="Ya existe una categoria con este nombre",
         )
      
     # Crea el objeto en memoria de Python (todavia no se escribio en .db)

@@ -6,6 +6,7 @@ from app.modules.categorias.model import Categoria
 from app.modules.movimientos.model import MovimientoStock
 from app.modules.productos.model import Producto
 from app.modules.usuarios.model import Usuario
+from app.modules.categorias.router import router as categorias_router
 
 # Crea las tablas si todavía no existen (en producción se usa Alembic)
 Base.metadata.create_all(bind=engine)
@@ -21,3 +22,5 @@ def health_check():
         "app": settings.APP_NAME,
         "environment": settings.ENVIRONMENT,
     }
+    
+app.include_router(categorias_router)
